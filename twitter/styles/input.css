@@ -1,0 +1,4 @@
+/* Scan the Django project folder (the one with manage.py) for class names. */
+@import "tailwindcss" source("..");
+
+/* Add custom theme values and styles below. */

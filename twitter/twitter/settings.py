@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_tailwind_cli',
     'tweet',
 ]
 
@@ -137,3 +138,10 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),
 ]
+
+# Tailwind CSS (standalone CLI, no Node.js needed)
+# https://django-tailwind-cli.readthedocs.io/latest/settings.html
+
+TAILWIND_CLI_VERSION = '4.3.5'
+TAILWIND_CLI_SRC_CSS = 'styles/input.css'  # edit this file
+TAILWIND_CLI_DIST_CSS = 'css/tailwind.css'  # generated inside static/

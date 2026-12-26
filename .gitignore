@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Tailwind CSS (downloaded CLI and generated stylesheet)
+.django_tailwind_cli/
+twitter/static/css/tailwind.css

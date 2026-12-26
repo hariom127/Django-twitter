@@ -3,3 +3,7 @@ Django==5.2.20
 sqlparse==0.6.1
 typing_extensions==4.16.0
 python-dotenv==1.2.5
+click==8.5.1
+django-click==2.5.0
+django-tailwind-cli==4.13.0
+semver==3.2.1
