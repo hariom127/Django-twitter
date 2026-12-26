@@ -1,35 +1,73 @@
-{% load static %}
+{% load tailwind_cli %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        {% block title %}
-        My Twitter App
-        {% endblock %}
-    </title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>{% block title %}My Twitter App{% endblock %}</title>
+    {% tailwind_css %}
 </head>
-<body>
-    <header>
-        <h1>Twitter</h1>
-        <nav>
-            <ul>
-                <li><a href="{% url 'index' %}">Home</a></li>
-                <li><a href="{% url 'tweet_list' %}">Tweets</a></li>
-                <li><a href="{% url 'tweet_create' %}">Create Tweet</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <div class="container">
-            {% block content %}
-            {% endblock %}
-        </div>
-    </main>
-    <footer>
-        <p>&copy; 2024 My Twitter App</p>
-    </footer>
+<body class="bg-white text-gray-900 antialiased">
+    {% include "icons.html" %}
+
+    <div class="mx-auto flex min-h-screen max-w-7xl justify-center">
+
+        {# Left sidebar: icons only on tablets, icons and labels on wide screens #}
+        <header class="sticky top-0 hidden h-screen shrink-0 flex-col justify-between px-2 py-2 sm:flex xl:w-64">
+            <div class="flex flex-col items-center gap-1 xl:items-start">
+                <a href="{% url 'index' %}" aria-label="Twitter home" class="rounded-full p-3 text-sky-500 hover:bg-sky-50">
+                    <svg class="size-7"><use href="#icon-bird"/></svg>
+                </a>
+                <nav aria-label="Main" class="flex flex-col items-center gap-1 xl:items-start">
+                    <a href="{% url 'index' %}" aria-label="Home" class="flex items-center gap-5 rounded-full p-3 text-xl font-bold hover:bg-gray-100 xl:pr-6">
+                        <svg class="size-7"><use href="#icon-home"/></svg><span class="hidden xl:inline">Home</span>
+                    </a>
+                    {# TODO: point these "#" links at real pages once they exist #}
+                    <a href="#" aria-label="Explore" class="flex items-center gap-5 rounded-full p-3 text-xl hover:bg-gray-100 xl:pr-6">
+                        <svg class="size-7"><use href="#icon-search"/></svg><span class="hidden xl:inline">Explore</span>
+                    </a>
+                    <a href="#" aria-label="Notifications" class="flex items-center gap-5 rounded-full p-3 text-xl hover:bg-gray-100 xl:pr-6">
+                        <svg class="size-7"><use href="#icon-bell"/></svg><span class="hidden xl:inline">Notifications</span>
+                    </a>
+                    <a href="#" aria-label="Messages" class="flex items-center gap-5 rounded-full p-3 text-xl hover:bg-gray-100 xl:pr-6">
+                        <svg class="size-7"><use href="#icon-mail"/></svg><span class="hidden xl:inline">Messages</span>
+                    </a>
+                    <a href="#" aria-label="Bookmarks" class="flex items-center gap-5 rounded-full p-3 text-xl hover:bg-gray-100 xl:pr-6">
+                        <svg class="size-7"><use href="#icon-bookmark"/></svg><span class="hidden xl:inline">Bookmarks</span>
+                    </a>
+                    <a href="#" aria-label="Profile" class="flex items-center gap-5 rounded-full p-3 text-xl hover:bg-gray-100 xl:pr-6">
+                        <svg class="size-7"><use href="#icon-user"/></svg><span class="hidden xl:inline">Profile</span>
+                    </a>
+                </nav>
+                <a href="{% url 'index' %}#compose" aria-label="Tweet" class="mt-3 flex items-center justify-center rounded-full bg-sky-500 p-3 text-lg font-bold text-white hover:bg-sky-600 xl:w-56">
+                    <svg class="size-6 xl:hidden"><use href="#icon-plus"/></svg><span class="hidden xl:inline">Tweet</span>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-full p-3">
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-gray-200 text-gray-500">
+                    <svg class="size-6"><use href="#icon-user"/></svg>
+                </span>
+                <div class="hidden min-w-0 leading-tight xl:block">
+                    <p class="truncate font-bold">{% if user.is_authenticated %}{{ user.get_full_name|default:user.username }}{% else %}Guest{% endif %}</p>
+                    <p class="truncate text-gray-500">{% if user.is_authenticated %}@{{ user.username }}{% else %}Not logged in{% endif %}</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="w-full min-w-0 max-w-[600px] border-gray-200 pb-16 sm:border-x sm:pb-0">
+            {% block content %}{% endblock %}
+        </main>
+
+        {% block sidebar %}{% endblock %}
+    </div>
+
+    {# Bottom navigation on phones #}
+    <nav aria-label="Mobile" class="fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-gray-200 bg-white sm:hidden">
+        <a href="{% url 'index' %}" aria-label="Home" class="p-3 text-sky-500"><svg class="size-7"><use href="#icon-home"/></svg></a>
+        <a href="#" aria-label="Explore" class="p-3"><svg class="size-7"><use href="#icon-search"/></svg></a>
+        <a href="#" aria-label="Notifications" class="p-3"><svg class="size-7"><use href="#icon-bell"/></svg></a>
+        <a href="#" aria-label="Messages" class="p-3"><svg class="size-7"><use href="#icon-mail"/></svg></a>
+    </nav>
 </body>
 </html>
