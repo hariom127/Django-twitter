@@ -1,6 +1,7 @@
 from django.shortcuts import redirect, render, get_object_or_404
 from .models import Tweet
 from .forms import TweetForm, UserRegistrationForm
+from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 
 
