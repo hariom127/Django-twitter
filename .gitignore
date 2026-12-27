@@ -225,3 +225,6 @@ __marimo__/
 # Tailwind CSS (downloaded CLI and generated stylesheet)
 .django_tailwind_cli/
 twitter/static/css/tailwind.css
+
+# User uploaded files
+twitter/media/
