@@ -17,5 +17,9 @@
     {% endfor %}
     <input type="hidden" name="next" value="{{ next }}">
     <button type="submit" class="rounded-full bg-sky-500 px-5 py-2 font-bold text-white hover:bg-sky-600">Log in</button>
+    <p class="text-sm text-gray-500">
+        Don't have an account?
+        <a href="{% url 'register' %}" class="text-sky-500 hover:underline">Sign up</a>
+    </p>
 </form>
 {% endblock %}
