@@ -1,25 +1,11 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render, get_object_or_404
+from .models import Tweet
+from .forms import TweetForm
+from django.contrib.auth.decorators import login_required
 
-# Sample content for the home page design.
-# TODO: replace with database queries once the models exist.
-SAMPLE_TWEETS = [
-    {'name': 'Asha Verma', 'username': 'asha_codes', 'time': '2m', 'color': 'bg-violet-500',
-     'text': 'Just deployed my first Django app! 🚀\nThe admin panel still feels like magic.',
-     'replies': 12, 'retweets': 34, 'likes': 210},
-    {'name': 'Dev Patel', 'username': 'devpatel', 'time': '18m', 'color': 'bg-emerald-600',
-     'text': 'Hot take: writing the README first makes the code better.',
-     'replies': 45, 'retweets': 88, 'likes': 640},
-    {'name': 'Maya Lin', 'username': 'mayalin', 'time': '1h', 'color': 'bg-rose-500',
-     'text': 'Morning run, strong coffee, zero meetings. Today is going to be a good one ☕',
-     'replies': 7, 'retweets': 5, 'likes': 132},
-    {'name': 'Python Tips', 'username': 'python_tips', 'time': '3h', 'color': 'bg-amber-600',
-     'text': 'Use enumerate() instead of range(len(items)).\n\nfor i, item in enumerate(items, start=1):\n    print(i, item)',
-     'replies': 19, 'retweets': 156, 'likes': 983},
-    {'name': 'Sam Carter', 'username': 'samcarter', 'time': '5h', 'color': 'bg-sky-600',
-     'text': 'Tailwind clicked for me once I stopped fighting it and just started building.',
-     'replies': 23, 'retweets': 41, 'likes': 377},
-]
 
+# Sample content for the home page sidebar.
+# TODO: replace with database queries once these models exist.
 SAMPLE_TRENDS = [
     {'category': 'Technology', 'name': '#Django', 'count': '12.4K'},
     {'category': 'Programming', 'name': 'Python', 'count': '48.1K'},
@@ -34,9 +20,36 @@ SAMPLE_SUGGESTIONS = [
 ]
 
 
-def index(request):
+@login_required
+def create_tweet(request):
+    if request.method == 'POST':
+        form = TweetForm(request.POST, request.FILES)
+        if form.is_valid():
+            tweet = form.save(commit=False) # commit=False to avoid saving to the database yet
+            tweet.user = request.user
+            tweet.save()
+            return redirect('home')
+    else:
+        form = TweetForm()
+    return render(request, 'tweet/create.html', {'form': form})
+
+def home(request):
+    tweets = Tweet.objects.select_related('user').order_by('-created_at')
     return render(request, 'tweet/home.html', {
-        'tweets': SAMPLE_TWEETS,
+        'form': TweetForm(),
+        'tweets': tweets,
         'trends': SAMPLE_TRENDS,
         'suggestions': SAMPLE_SUGGESTIONS,
     })
+
+@login_required
+def edit_tweet(request, tweet_id):
+    tweet = get_object_or_404(Tweet, id=tweet_id, user=request.user)
+    if request.method == 'POST':
+        form = TweetForm(request.POST, request.FILES, instance=tweet)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = TweetForm(instance=tweet)
+    return render(request, 'tweet/create.html', {'form': form, 'tweet': tweet})

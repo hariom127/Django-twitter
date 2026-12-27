@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+
+{% block title %}{% if form.instance.pk %}Edit Tweet{% else %}New Tweet{% endif %} - My Twitter App{% endblock %}
+
+{% block content %}
+<div class="sticky top-0 z-10 flex items-center gap-4 border-b border-gray-200 bg-white/85 px-2 py-2 backdrop-blur">
+    <a href="{% url 'home' %}" aria-label="Cancel and go home" class="rounded-full p-2 hover:bg-gray-100">
+        <svg class="size-6 rotate-45"><use href="#icon-plus"/></svg>
+    </a>
+    <h1 class="text-xl font-bold">{% if form.instance.pk %}Edit Tweet{% else %}New Tweet{% endif %}</h1>
+</div>
+
+{% include "tweet/tweet_form.html" %}
+{% endblock %}

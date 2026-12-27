@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block title %}Log in - My Twitter App{% endblock %}
+
+{% block content %}
+{# Tailwind removes default input borders, so the [&_input] classes style the fields Django renders #}
+<form method="post" class="space-y-4 px-4 py-6 [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-gray-300 [&_input]:px-3 [&_input]:py-2">
+    {% csrf_token %}
+    <h1 class="text-xl font-bold">Log in</h1>
+    <div class="text-sm text-red-600">{{ form.non_field_errors }}</div>
+    {% for field in form %}
+    <div>
+        <label for="{{ field.id_for_label }}" class="mb-1 block font-medium">{{ field.label }}</label>
+        {{ field }}
+        <div class="text-sm text-red-600">{{ field.errors }}</div>
+    </div>
+    {% endfor %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="rounded-full bg-sky-500 px-5 py-2 font-bold text-white hover:bg-sky-600">Log in</button>
+</form>
+{% endblock %}
