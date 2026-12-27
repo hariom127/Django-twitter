@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}Sign up - My Twitter App{% endblock %}
+
+{% block content %}
+{# Tailwind removes default input borders, so the [&_input] classes style the fields Django renders #}
+<form method="post" class="space-y-4 px-4 py-6 [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-gray-300 [&_input]:px-3 [&_input]:py-2">
+    {% csrf_token %}
+    <h1 class="text-xl font-bold">Create your account</h1>
+    <div class="text-sm text-red-600">{{ form.non_field_errors }}</div>
+    {% for field in form %}
+    <div>
+        <label for="{{ field.id_for_label }}" class="mb-1 block font-medium">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}
+        <div id="{{ field.auto_id }}_helptext" class="mt-1 text-sm text-gray-500 [&_ul]:list-disc [&_ul]:pl-5">{{ field.help_text|safe }}</div>
+        {% endif %}
+        <div class="text-sm text-red-600">{{ field.errors }}</div>
+    </div>
+    {% endfor %}
+    <button type="submit" class="rounded-full bg-sky-500 px-5 py-2 font-bold text-white hover:bg-sky-600">Sign up</button>
+    <p class="text-sm text-gray-500">
+        Already have an account?
+        <a href="{% url 'login' %}" class="text-sky-500 hover:underline">Log in</a>
+    </p>
+</form>
+{% endblock %}

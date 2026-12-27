@@ -1,6 +1,6 @@
 from django.shortcuts import redirect, render, get_object_or_404
 from .models import Tweet
-from .forms import TweetForm
+from .forms import TweetForm, UserRegistrationForm
 from django.contrib.auth.decorators import login_required
 
 
@@ -53,3 +53,16 @@ def edit_tweet(request, tweet_id):
     else:
         form = TweetForm(instance=tweet)
     return render(request, 'tweet/create.html', {'form': form, 'tweet': tweet})
+
+def register(request):
+    if request.method == 'POST':
+        form = UserRegistrationForm(request.POST)
+        if form.is_valid():
+            user = form.save(commit=False)
+            user.set_password(form.cleaned_data['password1'])  # Hash the password
+            user.save()
+            login(request, user)  # Log the user in after registration
+            return redirect('home')  # Redirect to home page after successful registration
+    else:
+        form = UserRegistrationForm()
+    return render(request, 'registration/register.html', {'form': form})

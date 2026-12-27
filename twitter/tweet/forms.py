@@ -1,7 +1,8 @@
 from django import forms
 
 from .models import Tweet
-
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
 
 class PhotoInput(forms.ClearableFileInput):
     """Render only the file input; create.html draws the preview and remove button."""
@@ -26,3 +27,13 @@ class TweetForm(forms.ModelForm):
                 'class': 'sr-only',
             }),
         }
+
+class UserRegistrationForm(UserCreationForm):
+    email = forms.EmailField(required=True, widget=forms.EmailInput(attrs={
+        'class': 'field-sizing-content w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-500 focus:ring-opacity-50',
+        'placeholder': 'Email address',
+    }))
+
+    class Meta:
+        model = User
+        fields =  ('username', 'email', 'password1', 'password2')
